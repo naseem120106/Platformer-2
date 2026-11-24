@@ -107,3 +107,21 @@ also im pretty sure camera must be set up first before anything really but not s
 The hud should also be done if we manage to do them 4 features quickly i think
 
 
+
+
+### Oxygen mechanic (level 2, required feature "oxygen tank breaks")
+
+Oxygen only matters in one place: the area at the end of level 2 where the player's tank breaks.
+
+|Part|Behaviour|
+|---|---|
+|Oxygen zone (`OxygenZone`)|A trigger volume. Oxygen only drains while the player is inside it. A message warns the player when they enter. Outside the zone nothing happens and the bar is hidden|
+|Drain|100 oxygen, draining 4 per second (about 25 seconds). Sprinting drains 1.5x faster. Leaving the zone refills quickly (25 per second)|
+|Air bubbles (`AirBubble`)|Floating pickups giving +30 oxygen (about 8 seconds). They pop, then respawn after 20 seconds so the player can never get permanently stuck. A bubble is not used up if the tank is already full|
+|Bubble stream (`BubbleStream`)|A rising column of bubbles. While the player stands in it oxygen stops draining and refills at 20 per second|
+|Running out (`OxygenSystem`)|At zero the player "dies": a message shows, they respawn at the last checkpoint and the tank is refilled. Deaths are counted so the evolving-levels feature can use them later|
+|HUD|Oxygen bar above the stamina bar (turns green-blue in a stream), at 25% the bar flashes red, "LOW OXYGEN" shows and a red tint fades in|
+
+All the numbers are public fields in the Inspector, so they can be tuned while playing.
+
+**Setting it up in the editor:** run `Tools > Oxygen > Create Oxygen Prefabs` once (creates `AirBubble`, `OxygenZone` and `BubbleStream` in `Assets/Prefabs`), drag them into the level, and size the zone so it covers the broken-tank area. Place a few checkpoints inside the zone so dying is not too harsh. The player needs no setup, the `OxygenSystem` component adds itself the first time the player touches a zone or bubble.

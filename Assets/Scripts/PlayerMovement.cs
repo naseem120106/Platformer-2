@@ -36,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference sprint;
     public float sprintMultiplier = 1.8f;
     private bool isSprinting;
+    public bool IsSprinting => isSprinting;   // read by OxygenSystem, sprinting uses up oxygen faster
     private bool sprintHeld;
 //variables for the stamina function
     public float maxStamina = 100f;
